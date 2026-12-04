@@ -54,7 +54,7 @@ section.hero {
     padding: 5px 20px 0;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: left;
     z-index: 2;
 }
 
@@ -95,7 +95,7 @@ nav li a{
     width: 45%;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: left;
     
     
     color: var(--text-light);
@@ -115,10 +115,10 @@ nav li a{
     }
     p {
         margin: 0;
-        width: 90%;
+        width: 99%;
         font-family: Arial, Helvetica, sans-serif;
         font-size: 18px;
-        text-align: center;
+        text-align: left;
     }
 }
 .sub-nav {
@@ -794,6 +794,76 @@ nav li a { font-size: 13px; }
 
 /* social heading was too faint on black */
 .footer-socials h2 { color: #9a9a9a; }
+
+/* ---- Card text: larger, stacked, readable ---- */
+.card-1.active .card-content,
+.card-1:hover .card-content,
+.card-2:hover .card-content,
+.card-3:hover .card-content {
+    position: absolute;
+    left: 24px; right: 24px; bottom: 24px;
+    width: auto; padding: 0;
+}
+.card-1.active .card-content span,
+.card-1:hover .card-content span,
+.card-2:hover .card-content span,
+.card-3:hover .card-content span {
+    position: static; display: block;
+    margin-bottom: 12px;
+    font-size: clamp(30px, 3vw, 44px);
+}
+.card-1.active .card-content p,
+.card-1:hover .card-content p,
+.card-2:hover .card-content p,
+.card-3:hover .card-content p {
+    position: static; display: block; margin: 0;
+    max-width: 38ch;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.6; text-align: left;
+    text-shadow: 0 2px 10px rgba(0,0,0,.9);
+}
+/* darker at the bottom so text stands out on the image */
+.card-1.active::before,
+.card-1:hover::before,
+.card-2:hover::before,
+.card-3:hover::before {
+    background: linear-gradient(to top, rgba(0,0,0,.8) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,.1) 100%);
+}
+
+/* ---- Hero summary ---- */
+.content { 
+    width: 55%;
+    text-align: left;
+    gap: 16px; 
+    }
+.content p {
+    align-content: left;
+    justify-content: left;
+    font-size: clamp(17px, 1.4vw, 20px);
+    line-height: 1.6;
+    text-shadow: 0 2px 10px rgba(0,0,0,.8);
+}
+.hero-link {
+    position: absolute;
+    bottom: -70px;
+    margin-top: 8px; padding: 10px 22px;
+    border: 1px solid var(--white); border-radius: 999px;
+    font-family: 'Spaceman'; font-size: 13px;
+    color: var(--white); text-decoration: none;
+}
+.hero-link:hover { background: var(--white); color: var(--black); text-decoration: none; }
+
+/* ---- Overview readability ---- */
+section.overview { padding: 40px 24px; }
+section.overview p { max-width: 70ch; margin: 0 auto; line-height: 1.7; }
+
+/* ---- Small screens ---- */
+@media (max-width: 768px) {
+    .content { left: 5%; width: 90%; bottom: 8vh; }
+    .content span { font-size: 20px; text-align: center; }
+    .content h1 { font-size: 10vh; }
+    .nav { width: 55%; }
+}
 
 /* Responsive */
 @media (max-width: 768px) {
