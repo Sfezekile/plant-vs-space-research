@@ -771,6 +771,25 @@ a:hover {
     }
 }
 
+/* sticky modal header was transparent, so text scrolled underneath it */
+.modal-header { background: var(--black); }
+
+/* text over the hero video */
+.hero-container::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,.45); z-index:1; }
+.name { z-index:0; }
+
+/* sizes that were too small */
+nav li a { font-size: 13px; }
+.modal-header p { font-size: 14px; }
+.card-1:hover p, .card-2:hover p, .card-3:hover p,
+.card-1.active p { font-size: 15px; line-height: 1.5; text-align: left; }
+
+/* justified text creates uneven gaps */
+.article-paragraph { text-align: left; }
+
+/* social heading was too faint on black */
+.footer-socials h2 { color: #9a9a9a; }
+
 /* Responsive */
 @media (max-width: 768px) {
     .research-tracker .title h1 {
